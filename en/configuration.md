@@ -194,6 +194,7 @@ Properties props = getConfiguration().getProperties();
 | application.name | Application name | - |
 | application.mode | Application mode (development, production) | development |
 | application.version | Application version | - |
+| default.generate.agent_files | Generate `AGENTS.md`, `CLAUDE.md`, and the `tinystruct-patterns` skill when missing (v1.7.40+) | true |
 
 ### Server Settings
 

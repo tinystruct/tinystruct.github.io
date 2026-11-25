@@ -194,6 +194,7 @@ Properties props = getConfiguration().getProperties();
 | application.name | 应用程序名称 | - |
 | application.mode | 应用程序模式（development、production） | development |
 | application.version | 应用程序版本 | - |
+| default.generate.agent_files | 当缺失时自动生成 `AGENTS.md`、`CLAUDE.md` 与 `tinystruct-patterns` 技能 (v1.7.40+) | true |
 
 ### 服务器设置
 

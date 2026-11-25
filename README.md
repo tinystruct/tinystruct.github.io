@@ -6,7 +6,14 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.7.39
+## What's New in v1.7.40
+
+- **AI Coding-Agent Instructions & `bin/dispatcher agents`**: Automatically generates `AGENTS.md`, `CLAUDE.md`, and the bundled `tinystruct-patterns` skill (`.agents/skills/` and `.claude/skills/`) when missing in build-file projects; also available via `bin/dispatcher agents [--force]`
+- **Default Auto-Incrementing `Application.version()`**: `AbstractApplication.version()` now defaults to build-time Git-history versioning via `ApplicationVersionGenerator` (`META-INF/tinystruct-versions.properties`)
+- **API Modernization & Bug Fixes**: Replaced `JWTCodec` with `JWTSerializer`/`JWTDeserializer` (`AbstractSerializer`/`AbstractDeserializer`), updated `DistributedRedisLock` to `RedisURI.Builder.withAuthentication(...)`, and preserved original exception causes in `SQLiteGenerator` and `Watcher`
+- **Detailed Release Notes**: See [What's New in 1.7.40](en/whats-new-1.7.40.md) ([中文版](zh/whats-new-1.7.40.md))
+
+### Previous: v1.7.39 Highlights
 
 - **TokenGuard Pre-Authentication Defense**: Added configurable `TokenGuard` defending against malformed, oversized, or malicious token inputs (length enforcement, whitespace/control char rejection, Base64 padding semantics, and compact JWT RFC 7515/7519 structure verification)
 - **Catastrophic Backtracking Mitigation**: Configurable token block patterns with a bounded evaluation step budget (`50,000` steps) to prevent Regular Expression Denial of Service (ReDoS)
@@ -77,6 +84,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.7.40](en/whats-new-1.7.40.md)
 - [What's New in 1.7.39](en/whats-new-1.7.39.md)
 - [What's New in 1.7.38](en/whats-new-1.7.38.md)
 - [What's New in 1.7.37](en/whats-new-1.7.37.md)
@@ -99,6 +107,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.7.40 新特性](zh/whats-new-1.7.40.md)
 - [1.7.39 新特性](zh/whats-new-1.7.39.md)
 - [1.7.38 新特性](zh/whats-new-1.7.38.md)
 - [1.7.37 新特性](zh/whats-new-1.7.37.md)
@@ -131,7 +140,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.7.39</version>
+    <version>1.7.40</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```

@@ -1,6 +1,6 @@
 # tinystruct
 
-> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.7.39.
+> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.7.40.
 
 Rules for generating tinystruct code:
 
@@ -41,6 +41,7 @@ Rules for generating tinystruct code:
 
 ## Optional
 
+- [What's new in 1.7.40](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.7.40.md): AI agent instructions & `bin/dispatcher agents`, Git-backed `Application.version()`, API modernization
 - [What's new in 1.7.39](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.7.39.md): TokenGuard input validation, HTTP/MCP status mapping, portability fixes
 - [What's new in 1.7.38](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.7.38.md): ASM CVE patches, Builder/Builders fixes, lock timeouts, file logging
 - [Chinese documentation](https://tinystruct.org/zh/getting-started.html): 中文文档
