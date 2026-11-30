@@ -27,7 +27,13 @@
 - **JJWT 0.13.0 编解码器重构**: 移除 `JWTCodec`，拆分为继承 `io.jsonwebtoken.io.AbstractSerializer` 的 `JWTSerializer` 与继承 `io.jsonwebtoken.io.AbstractDeserializer` 的 `JWTDeserializer`，并通过 `META-INF/services/io.jsonwebtoken.io.Serializer` 与 `META-INF/services/io.jsonwebtoken.io.Deserializer` 注册。
 - **Lettuce 7.9.0 认证更新**: 更新 `DistributedRedisLock` 使用 `RedisURI.Builder.withAuthentication(...)`，替换已过时的 `RedisCredentialsProvider` 与 `RedisURI.setCredentialsProvider(...)`。
 
-### 4. 缺陷修复与稳定性
+### 4. MCP 工具执行与 Schema 校验加固
+
+- **重载绑定与调用分离**: 在 `MCPServer` 中将 `MCPTool.ToolMethod` 拆分为 `bind()` 与 `invoke()`，确保运行时异常直接返回而不会误重试其他重载方法。
+- **按参数名绑定**: 在 Maven 编译配置中启用 `-parameters`，使 MCP 工具参数可按 `@Argument` 键名绑定，不受声明顺序影响。
+- **Schema 校验与访问控制加固**: 新增 `SchemaGenerator.stringList()` 以兼容内存中的 `String[]` 与 JSON 解析得到的 `Builders`，完整校验 `required` 与 `enum` 约束；将 `SchemaGenerator.generateSchema(Class)` 限制为公开的 `@Action` 方法并保持 Java 访问权限检查；在 `MCPTool.executeLocally()` 中增加 `MCPClient` 远程回退支持。
+
+### 5. 缺陷修复与稳定性
 
 - **保留原始异常原因**: 修复了 `SQLiteGenerator` 与 `Watcher` 中构造 `ApplicationException` 时误传 `e.getCause()` 而非 `e` 的问题，确保保留完整的原始异常链。
 

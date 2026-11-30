@@ -10,6 +10,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 - **AI Coding-Agent Instructions & `bin/dispatcher agents`**: Automatically generates `AGENTS.md`, `CLAUDE.md`, and the bundled `tinystruct-patterns` skill (`.agents/skills/` and `.claude/skills/`) when missing in build-file projects; also available via `bin/dispatcher agents [--force]`
 - **Default Auto-Incrementing `Application.version()`**: `AbstractApplication.version()` now defaults to build-time Git-history versioning via `ApplicationVersionGenerator` (`META-INF/tinystruct-versions.properties`)
+- **MCP Execution & Schema Hardening**: Split `MCPTool.ToolMethod` into `bind()` and `invoke()` to prevent retrying overloads after runtime errors, enabled `-parameters` for name-based `@Argument` binding, and hardened `required`/`enum` schema validation for JSON-parsed schemas
 - **API Modernization & Bug Fixes**: Replaced `JWTCodec` with `JWTSerializer`/`JWTDeserializer` (`AbstractSerializer`/`AbstractDeserializer`), updated `DistributedRedisLock` to `RedisURI.Builder.withAuthentication(...)`, and preserved original exception causes in `SQLiteGenerator` and `Watcher`
 - **Detailed Release Notes**: See [What's New in 1.7.40](en/whats-new-1.7.40.md) ([中文版](zh/whats-new-1.7.40.md))
 

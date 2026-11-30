@@ -27,7 +27,13 @@ For earlier changes, see [What's New in 1.7.39](whats-new-1.7.39.md) and [What's
 - **JJWT 0.13.0 Codec Split**: Replaced `JWTCodec` with `JWTSerializer` (extending `io.jsonwebtoken.io.AbstractSerializer`) and `JWTDeserializer` (extending `io.jsonwebtoken.io.AbstractDeserializer`), registered via `META-INF/services/io.jsonwebtoken.io.Serializer` and `META-INF/services/io.jsonwebtoken.io.Deserializer`.
 - **Lettuce 7.9.0 Authentication**: Updated `DistributedRedisLock` to use `RedisURI.Builder.withAuthentication(...)` instead of the deprecated `RedisCredentialsProvider` and `RedisURI.setCredentialsProvider(...)`.
 
-### 4. Bug Fixes & Stability
+### 4. MCP Execution & Schema Hardening
+
+- **Overload Binding vs. Invocation**: Split `MCPTool.ToolMethod` into `bind()` and `invoke()` in `MCPServer` so runtime failures are reported directly instead of retrying other overloads.
+- **Name-Based Argument Binding**: Enabled `-parameters` in Maven compiler configuration so MCP tool arguments bind by `@Argument` key name regardless of declaration order.
+- **Hardened Schema Validation & Access Checks**: Added `SchemaGenerator.stringList()` so `required` and `enum` constraints are enforced for both in-memory `String[]` and JSON-parsed `Builders` schemas, restricted `SchemaGenerator.generateSchema(Class)` to public `@Action` methods while preserving Java access checks, and added `MCPClient` fallback in `MCPTool.executeLocally()`.
+
+### 5. Bug Fixes & Stability
 
 - **Exception Cause Preservation**: Fixed `SQLiteGenerator` and `Watcher` where `e.getCause()` was passed instead of `e` when wrapping exceptions in `ApplicationException`, preserving the original root cause and stack trace.
 
