@@ -207,6 +207,8 @@ Properties props = getConfiguration().getProperties();
 | server.threads | 服务器线程池大小 | 10 |
 | server.read.timeout | Socket 读取超时时间 (毫秒) (v1.7.29+) | - |
 | server.connect.timeout | Socket 连接超时时间 (毫秒) (v1.7.29+) | - |
+| default.server.threads.max | HTTP 工作线程最大数量 (v1.8.0+) | 200 |
+| default.http.max_content_length | 请求体最大字节数，超出返回 HTTP 413 (v1.8.0+) | 4194304 |
 
 ### 安全设置
 

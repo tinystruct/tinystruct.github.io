@@ -207,6 +207,8 @@ Properties props = getConfiguration().getProperties();
 | server.threads | Server thread pool size | 10 |
 | server.read.timeout | Socket read timeout in ms (v1.7.29+) | - |
 | server.connect.timeout | Socket connect timeout in ms (v1.7.29+) | - |
+| default.server.threads.max | Maximum HTTP worker threads (v1.8.0+) | 200 |
+| default.http.max_content_length | Maximum request body in bytes; larger bodies get HTTP 413 (v1.8.0+) | 4194304 |
 
 ### Security Settings
 

@@ -6,7 +6,15 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.7.40
+## What's New in v1.8.0
+
+- **Behavior Changes**: templates HTML-escape variables by default (use `HtmlVariable` for trusted markup), only server-issued session ids are accepted (`regenerateSession()` on login), request bodies over `default.http.max_content_length` get 413, malformed arguments get 400, `Settings.set()`/`remove()` no longer write to disk, and `bin/dispatcher` exits 1 when an action fails
+- **SQL Injection Defense**: `SQLIdentifier` allow-lists table, column and `ORDER BY` identifiers at every boundary, with `SQLInjectionDetector` kept as defense in depth and parameterized SQL Server inserts
+- **Reliable `sql-execute` Scripts**: stops at the first failing statement, prints rows for queries, and splits scripts with `SQLScriptSplitter` (comments, quoted identifiers, dollar quotes, `DELIMITER`)
+- **Hardening & Bounded Resources**: XXE-safe `Document` parsing, Host header validation, LRU-bounded `Container`, bounded HTTP executor, SSE cleanup on disconnect and shutdown
+- **Detailed Release Notes**: See [What's New in 1.8.0](en/whats-new-1.8.0.md) ([中文版](zh/whats-new-1.8.0.md))
+
+### Previous: v1.7.40 Highlights
 
 - **AI Coding-Agent Instructions & `bin/dispatcher agents`**: Automatically generates `AGENTS.md`, `CLAUDE.md`, and the bundled `tinystruct-patterns` skill (`.agents/skills/` and `.claude/skills/`) when missing in build-file projects; also available via `bin/dispatcher agents [--force]`
 - **Default Auto-Incrementing `Application.version()`**: `AbstractApplication.version()` now defaults to build-time Git-history versioning via `ApplicationVersionGenerator` (`META-INF/tinystruct-versions.properties`)
@@ -85,6 +93,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.8.0](en/whats-new-1.8.0.md)
 - [What's New in 1.7.40](en/whats-new-1.7.40.md)
 - [What's New in 1.7.39](en/whats-new-1.7.39.md)
 - [What's New in 1.7.38](en/whats-new-1.7.38.md)
@@ -108,6 +117,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.8.0 新特性](zh/whats-new-1.8.0.md)
 - [1.7.40 新特性](zh/whats-new-1.7.40.md)
 - [1.7.39 新特性](zh/whats-new-1.7.39.md)
 - [1.7.38 新特性](zh/whats-new-1.7.38.md)
@@ -141,7 +151,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.7.40</version>
+    <version>1.8.0</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```
