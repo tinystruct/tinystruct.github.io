@@ -12,6 +12,7 @@
 | description | String | 动作描述（可选） |
 | options | Argument[] | 命令行参数（可选） |
 | mode | Action.Mode | 执行模式（All、CLI 或 HTTP_GET 等） |
+| isAsync | boolean | 是否在服务器事件循环之外异步执行（可选，默认 `false`，v1.8.1+） |
 
 ### HTTP 方法模式
 
@@ -48,5 +49,6 @@ public User getUser(Integer id) {
 | getPathRule() | String | 获取URL模式 |
 | getPattern() | Pattern | 获取编译后的正则表达式模式 |
 | getMode() | Action.Mode | 获取动作模式 |
+| isAsync() | boolean | 是否标记为异步执行 (v1.8.1+) |
 | getPriority() | int | 获取动作优先级 |
 | execute() | Object | 执行动作 |

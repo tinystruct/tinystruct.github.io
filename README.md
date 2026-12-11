@@ -6,7 +6,15 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.8.0
+## What's New in v1.8.1
+
+- **Asynchronous Actions (`@Action(isAsync = true)`)**: Offload blocking or long-running actions off Netty's event loop (`tinystruct-netty-http-server` 1.1.15) and onto Servlet `AsyncContext` (`tinystruct-tomcat-server` 1.1.15) while keeping sync actions zero-overhead
+- **Java 21+ Virtual Threads (`server.virtual_threads`)**: Enable `server.virtual_threads=true` (or `--server-virtual-threads true`) across `HttpServer`, `NettyHttpServer`, `TomcatServer`, and `UndertowServer`, with automatic platform thread pool fallback on Java 17–20
+- **Dispatcher JDK 21 Upgrade Support**: `bin/dispatcher` and `bin/dispatcher.cmd` check the JDK version, offer interactive local OpenJDK 21 upgrades, and provide `--upgrade-jdk` / `--skip-jdk-check`
+- **Security & Lighter Dependencies**: `io.lettuce:lettuce-core` is now `<optional>true</optional>`, `netty-bom` upgraded to `4.2.21.Final`, and `JWTManager` disables built-in JWT decompression (`CVE-2026-142242`)
+- **Detailed Release Notes**: See [What's New in 1.8.1](en/whats-new-1.8.1.md) ([中文版](zh/whats-new-1.8.1.md))
+
+### Previous: v1.8.0 Highlights
 
 - **Behavior Changes**: templates HTML-escape variables by default (use `HtmlVariable` for trusted markup), only server-issued session ids are accepted (`regenerateSession()` on login), request bodies over `default.http.max_content_length` get 413, malformed arguments get 400, `Settings.set()`/`remove()` no longer write to disk, and `bin/dispatcher` exits 1 when an action fails
 - **SQL Injection Defense**: `SQLIdentifier` allow-lists table, column and `ORDER BY` identifiers at every boundary, with `SQLInjectionDetector` kept as defense in depth and parameterized SQL Server inserts
@@ -93,6 +101,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.8.1](en/whats-new-1.8.1.md)
 - [What's New in 1.8.0](en/whats-new-1.8.0.md)
 - [What's New in 1.7.40](en/whats-new-1.7.40.md)
 - [What's New in 1.7.39](en/whats-new-1.7.39.md)
@@ -117,6 +126,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.8.1 新特性](zh/whats-new-1.8.1.md)
 - [1.8.0 新特性](zh/whats-new-1.8.0.md)
 - [1.7.40 新特性](zh/whats-new-1.7.40.md)
 - [1.7.39 新特性](zh/whats-new-1.7.39.md)
@@ -151,7 +161,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.8.0</version>
+    <version>1.8.1</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```

@@ -43,7 +43,7 @@ Add the tinystruct dependency to your project's `pom.xml` file:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.8.0</version>
+    <version>1.8.1</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```

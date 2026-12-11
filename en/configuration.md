@@ -209,6 +209,7 @@ Properties props = getConfiguration().getProperties();
 | server.connect.timeout | Socket connect timeout in ms (v1.7.29+) | - |
 | default.server.threads.max | Maximum HTTP worker threads (v1.8.0+) | 200 |
 | default.http.max_content_length | Maximum request body in bytes; larger bodies get HTTP 413 (v1.8.0+) | 4194304 |
+| server.virtual_threads | Enable Java 21+ virtual threads for HTTP request / async action processing; falls back to platform threads on Java < 21 (v1.8.1+) | false |
 
 ### Security Settings
 

@@ -12,6 +12,7 @@ The `@Action` annotation is used to define routes and commands in tinystruct app
 | description | String | Description of the action (optional)         |
 | options | Argument[] | Command line arguments (optional)            |
 | mode | Action.Mode | Execution mode (All, CLI, or HTTP_GET, etc.) |
+| isAsync | boolean | Execute asynchronously off the server event loop (optional, default `false`, v1.8.1+) |
 
 ### HTTP Method Modes
 
@@ -48,5 +49,6 @@ Note that Tinystruct automatically routes requests like `/users/123` to the appr
 | getPathRule() | String | Get the URL pattern |
 | getPattern() | Pattern | Get the compiled regex pattern |
 | getMode() | Action.Mode | Get the action mode |
+| isAsync() | boolean | Whether the action executes asynchronously (v1.8.1+) |
 | getPriority() | int | Get the action priority |
 | execute() | Object | Execute the action |

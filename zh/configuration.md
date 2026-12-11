@@ -209,6 +209,7 @@ Properties props = getConfiguration().getProperties();
 | server.connect.timeout | Socket 连接超时时间 (毫秒) (v1.7.29+) | - |
 | default.server.threads.max | HTTP 工作线程最大数量 (v1.8.0+) | 200 |
 | default.http.max_content_length | 请求体最大字节数，超出返回 HTTP 413 (v1.8.0+) | 4194304 |
+| server.virtual_threads | 启用 Java 21+ 虚拟线程处理 HTTP 请求/异步 Action，Java < 21 时自动回退到平台线程池 (v1.8.1+) | false |
 
 ### 安全设置
 
