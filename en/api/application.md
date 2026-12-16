@@ -83,6 +83,8 @@ getContext().setAttribute("key", "value");
 | stop() | void | Stop the application |
 | restart() | void | Restart the application |
 | isRunning() | boolean | Check if the application is running |
+| setSharedInstance(boolean) | void | Run matching-locale requests on the single registered instance instead of cloning per session; for stateless apps only (default `false`, v1.8.2+) |
+| isSharedInstance() | boolean | Check whether shared-instance dispatch is enabled (v1.8.2+) |
 
 ```java
 // Start the application

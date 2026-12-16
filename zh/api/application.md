@@ -83,6 +83,8 @@ getContext().setAttribute("key", "value");
 | stop() | void | 停止应用程序 |
 | restart() | void | 重启应用程序 |
 | isRunning() | boolean | 检查应用程序是否正在运行 |
+| setSharedInstance(boolean) | void | 启用共享实例模式，匹配语言环境的请求直接在单一已注册实例上运行而不再按会话克隆；仅适用于无状态应用（默认 `false`，v1.8.2+） |
+| isSharedInstance() | boolean | 检查是否启用了共享实例分发模式（v1.8.2+） |
 
 ```java
 // 启动应用程序

@@ -9,6 +9,7 @@
 * [数据库集成](database.md)
 * [高级特性](advanced-features.md)
 * [最佳实践](best-practices.md)
+* [1.8.2 新特性](whats-new-1.8.2.md)
 * [1.8.1 新特性](whats-new-1.8.1.md)
 * [1.8.0 新特性](whats-new-1.8.0.md)
 * [1.7.40 新特性](whats-new-1.7.40.md)
