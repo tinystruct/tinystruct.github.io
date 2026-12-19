@@ -6,7 +6,14 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.8.2
+## What's New in v1.8.3
+
+- **`ByteBuffer` Response Writes**: Added `Response.writeAndFlush(ByteBuffer)` default method, zero-copy heap writes and 8 KB chunked direct-buffer writes in `ServerResponse`, and direct `ByteBuffer` return handling in `HttpServer`
+- **Faster JSON Serialization (`Builder` & `Builders`)**: Serialize nested objects, lists, and arrays into a single shared `StringBuilder` while preserving subclass `toString()` overrides, append `Integer`/`Long` directly, and index `Object[]` without reflection
+- **Fast-Path JSON String Escaping**: `StringUtilities.escape(String)` returns the original string with zero allocation when no characters need escaping
+- **Detailed Release Notes**: See [What's New in 1.8.3](en/whats-new-1.8.3.md) ([中文版](zh/whats-new-1.8.3.md))
+
+### Previous: v1.8.2 Highlights
 
 - **Faster Request Dispatch & Routing**: Pre-adapted `MethodHandle.invokeExact` handles and pre-classified parameters in `Action`, static and integer-suffix fast paths in `ActionRegistry`, and a fast path in `Mode.fromName`
 - **Opt-In Shared Application Instance (`setSharedInstance(true)`)**: Stateless API applications can run matching-locale requests directly on a single registered instance instead of cloning per session (off by default), plus a bounded `Locale` cache in `AbstractApplication`
@@ -109,6 +116,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.8.3](en/whats-new-1.8.3.md)
 - [What's New in 1.8.2](en/whats-new-1.8.2.md)
 - [What's New in 1.8.1](en/whats-new-1.8.1.md)
 - [What's New in 1.8.0](en/whats-new-1.8.0.md)
@@ -135,6 +143,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.8.3 新特性](zh/whats-new-1.8.3.md)
 - [1.8.2 新特性](zh/whats-new-1.8.2.md)
 - [1.8.1 新特性](zh/whats-new-1.8.1.md)
 - [1.8.0 新特性](zh/whats-new-1.8.0.md)
@@ -171,7 +180,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.8.2</version>
+    <version>1.8.3</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```

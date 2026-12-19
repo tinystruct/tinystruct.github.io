@@ -1,6 +1,6 @@
 # tinystruct
 
-> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.8.2.
+> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.8.3.
 
 Rules for generating tinystruct code:
 
@@ -41,6 +41,7 @@ Rules for generating tinystruct code:
 
 ## Optional
 
+- [What's new in 1.8.3](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.3.md): `ByteBuffer` response writes (`Response.writeAndFlush(ByteBuffer)`, zero-copy heap & chunked direct writes in `ServerResponse`, direct `ByteBuffer` returns in `HttpServer`), faster single-buffer JSON serialization in `Builder`/`Builders`, and zero-allocation fast-path JSON escaping in `StringUtilities.escape`
 - [What's new in 1.8.2](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.2.md): faster request dispatch (`Action` invokeExact, `ActionRegistry` fast paths), opt-in `AbstractApplication.setSharedInstance(true)`, strict RFC 8259 JSON parsing (`Builder`/`Builders.parseStrict`), lazy `ApplicationContext` IDs & `Settings.version()`
 - [What's new in 1.8.1](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.1.md): `@Action(isAsync = true)`, `server.virtual_threads` (Java 21+ virtual threads across all servers), clean URL routing, dispatcher JDK 21 upgrade flow, optional `lettuce-core`, Netty 4.2.21.Final & JWT decompression hardening
 - [What's new in 1.8.0](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.0.md): behavior changes (template escaping, server-issued session ids, 413 body limit, CLI exit code), SQL identifier allow-list, XXE hardening, reliable sql-execute scripts

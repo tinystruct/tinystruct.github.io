@@ -18,7 +18,7 @@
 
 set -eu
 
-TS_VERSION="${TS_VERSION:-1.8.2}"
+TS_VERSION="${TS_VERSION:-1.8.3}"
 MIN_JAVA=17
 
 # ---------------------------------------------------------------- output ----
