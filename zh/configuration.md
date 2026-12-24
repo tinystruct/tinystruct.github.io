@@ -210,6 +210,19 @@ Properties props = getConfiguration().getProperties();
 | default.server.threads.max | HTTP 工作线程最大数量 (v1.8.0+) | 200 |
 | default.http.max_content_length | 请求体最大字节数，超出返回 HTTP 413 (v1.8.0+) | 4194304 |
 | server.virtual_threads | 启用 Java 21+ 虚拟线程处理 HTTP 请求/异步 Action，Java < 21 时自动回退到平台线程池 (v1.8.1+) | false |
+| session.max.count | 内存会话数量上限，超出后淘汰最近最少使用的会话（也可用 `-Dtinystruct.session.max`）(v1.8.4+) | 10000 |
+| sse.max.clients | 并发 SSE 客户端上限，超出的连接返回 HTTP 503（也可用 `-Dtinystruct.sse.max.clients`）(v1.8.4+) | 1000 |
+
+### CORS 设置
+
+| 属性 | 描述 | 默认值 |
+|----------|-------------|---------|
+| cors.allowed.origins | 逗号分隔的允许来源；未设置、为空或为 `*` 时返回 `Access-Control-Allow-Origin: *`（v1.8.4 行为） | - |
+| cors.allow.credentials | 发送 `Access-Control-Allow-Credentials: true`；必须显式配置 `cors.allowed.origins` 列表，否则不发送任何 CORS 头（v1.8.4 行为） | false |
+| cors.allowed.methods | 预检响应允许的方法 | GET,POST,PUT,DELETE,OPTIONS,PATCH |
+| cors.allowed.headers | 预检响应允许的请求头 | Content-Type,Authorization,Mcp-Session-Id,Mcp-Conversation-Id |
+| cors.preflight.maxage | 预检结果缓存时间 (秒) | 3600 |
+| cors.exposed.headers | 向客户端暴露的响应头；为空时不发送 | - |
 
 ### 安全设置
 
@@ -217,6 +230,7 @@ Properties props = getConfiguration().getProperties();
 |----------|-------------|---------|
 | jwt.issuer | 用于 JWT 验证的签发者字符串 (v1.7.29+) | - |
 | jwt.expiration | JWT 过期时间 (秒) (v1.7.29+) | 3600 |
+| jwt.clock.skew.seconds | 校验 JWT 时间戳时允许的时钟偏差 (秒) (v1.8.4+) | 0 |
 | rsa.private.key | RSA 私钥路径 (v1.7.29+) | - |
 | rsa.public.key | RSA 公钥路径 (v1.7.29+) | - |
 | security.token.guard.enabled | 启用预认证 Token 校验防护 (`TokenGuard`) (v1.7.39+) | true |
@@ -224,6 +238,20 @@ Properties props = getConfiguration().getProperties();
 | security.token.guard.reject-malformed | 拒绝非法 Base64 填充、控制字符及畸形 JWT 结构 (v1.7.39+) | true |
 | security.token.guard.pattern-detection | 启用正则黑名单匹配 (v1.7.39+) | false |
 | security.token.guard.block-patterns | 逗号分隔的 Token 拦截正则列表 (v1.7.39+) | - |
+| template.javascript.enabled | 在禁止访问 Java 的沙箱中执行模板 `<javascript>` 块；设为 `false` 时直接移除而不执行 (v1.8.4+) | true |
+| dispatcher.remote.token | 启动与调用远程 Dispatcher（`--allow-remote-access`）所需的令牌；也可用 `--remote-token` 或 `TINYSTRUCT_REMOTE_TOKEN` (v1.8.4+) | - |
+| dispatcher.remote.bind | 远程 Dispatcher 的绑定地址；也可用 `--remote-bind` (v1.8.4+) | 127.0.0.1 |
+| dispatcher.remote.allowed.commands | 逗号分隔的远程可执行命令；允许远程安装需列出 `install` (v1.8.4+) | say |
+
+### 网络设置
+
+| 属性 | 描述 | 默认值 |
+|----------|-------------|---------|
+| net.allowed.protocols | `URLHandlerFactory` 接受的 URL 协议，逗号分隔 (v1.8.4+) | http,https |
+| http.ssrf.protection | 阻止 `HTTPHandler` 向回环、私有及其他内部地址发出请求，并检查每一次重定向 (v1.8.4+) | false |
+| http.max.response.bytes | `HTTPHandler` 响应体最大字节数（解压后计算）(v1.8.4+) | 52428800 |
+| net.max.response.bytes | `FileHandler` / `FTPHandler` 内容最大字节数 (v1.8.4+) | 52428800 |
+| net.file.base.dir | 限制 `FileHandler` 读取范围的目录；未设置时不受限制 (v1.8.4+) | - |
 
 ### 数据库设置
 
@@ -253,6 +281,7 @@ Properties props = getConfiguration().getProperties();
 |----------|-------------|---------|
 | distributed.lock.timeout | `DistributedHashMap` 获取锁的等待超时时间 (毫秒) (v1.7.38+) | 5000 |
 | distributed.lock.file.timeout | `Watcher` 等待 `.lock` 全文件锁的超时时间 (毫秒) (v1.7.38+) | 5000 |
+| redis.lock.ttl.ms | `DistributedRedisLock` 的租约时间 (毫秒) (v1.8.4+) | 30000 |
 
 ### 日志设置
 
@@ -274,7 +303,7 @@ Properties props = getConfiguration().getProperties();
 
 | 属性 | 描述 | 默认值 |
 |----------|-------------|---------|
-| mcp.auth.token | MCP 鉴权令牌 | - |
+| mcp.auth.token | MCP 鉴权令牌；自 v1.8.4 起 SSE 连接也需要该令牌。未设置时启动会生成随机令牌 | - |
 
 
 ## 最佳实践

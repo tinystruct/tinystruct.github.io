@@ -9,6 +9,7 @@
 * [Database Integration](database.md)
 * [Advanced Features](advanced-features.md)
 * [Best Practices](best-practices.md)
+* [What's New in 1.8.4](whats-new-1.8.4.md)
 * [What's New in 1.8.3](whats-new-1.8.3.md)
 * [What's New in 1.8.2](whats-new-1.8.2.md)
 * [What's New in 1.8.1](whats-new-1.8.1.md)

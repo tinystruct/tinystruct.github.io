@@ -6,7 +6,15 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.8.3
+## What's New in v1.8.4
+
+- **Behavior Changes**: `Builder` and `Builders` are `final`; CORS sends `*` instead of echoing the `Origin` and requires an explicit origin list with credentials; MCP SSE connections need the `mcp.auth.token`; `URLHandlerFactory` allows only `http`/`https` by default; `Attachment.getFile()` writes to a temp file; remote dispatcher access requires a token. Read the release notes before upgrading
+- **Direct UTF-8 JSON Output**: `Struct.toByteBuffer()` encodes `Builder`/`Builders` straight to UTF-8 bytes, `HttpServer` writes JSON results with it, and nested JSON is parsed in a single pass
+- **HTTP Hardening**: capped sessions (`session.max.count`) and SSE clients (`sse.max.clients`), open-redirect protection in `Reforward`, sanitized upload filenames, a bounded header registry, and configurable JWT clock skew (`jwt.clock.skew.seconds`)
+- **MCP, Dispatcher & Networking Hardening**: constant-time MCP token checks and per-conversation SSE streams, a token-guarded and loopback-bound remote dispatcher, opt-in SSRF protection (`http.ssrf.protection`) and 50 MB response caps for outbound requests, strict mail TLS, a sandboxed template JavaScript engine, and safer Redis and file-based locks
+- **Detailed Release Notes**: See [What's New in 1.8.4](en/whats-new-1.8.4.md) ([中文版](zh/whats-new-1.8.4.md))
+
+### Previous: v1.8.3 Highlights
 
 - **`ByteBuffer` Response Writes**: Added `Response.writeAndFlush(ByteBuffer)` default method, zero-copy heap writes and 8 KB chunked direct-buffer writes in `ServerResponse`, and direct `ByteBuffer` return handling in `HttpServer`
 - **Faster JSON Serialization (`Builder` & `Builders`)**: Serialize nested objects, lists, and arrays into a single shared `StringBuilder` while preserving subclass `toString()` overrides, append `Integer`/`Long` directly, and index `Object[]` without reflection
@@ -116,6 +124,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.8.4](en/whats-new-1.8.4.md)
 - [What's New in 1.8.3](en/whats-new-1.8.3.md)
 - [What's New in 1.8.2](en/whats-new-1.8.2.md)
 - [What's New in 1.8.1](en/whats-new-1.8.1.md)
@@ -143,6 +152,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.8.4 新特性](zh/whats-new-1.8.4.md)
 - [1.8.3 新特性](zh/whats-new-1.8.3.md)
 - [1.8.2 新特性](zh/whats-new-1.8.2.md)
 - [1.8.1 新特性](zh/whats-new-1.8.1.md)
@@ -180,7 +190,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.8.3</version>
+    <version>1.8.4</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```
