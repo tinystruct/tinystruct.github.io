@@ -1520,8 +1520,15 @@ body.sidebar-closed .main-content {
 @media (max-width: 768px) {
     .bench-section { padding: 2rem 1rem 0.5rem; }
     .bench-ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .bench-table .bench-desc { display: none; }
-    .bench-table th, .bench-table td { padding: 0.6rem 0.75rem; }
+    .bench-table .bench-desc, .bench-table .bench-conns { display: none; }
+    .bench-table { font-size: 0.8rem; }
+    .bench-table th { font-size: 0.7rem; letter-spacing: 0; }
+    .bench-table th, .bench-table td { padding: 0.55rem 0.45rem; }
+    .bench-table td:first-child { white-space: normal; }
+}
+
+@media (max-width: 380px) {
+    .bench-table th:last-child, .bench-table td:last-child { display: none; }
 }
 
 @media (max-width: 768px) {

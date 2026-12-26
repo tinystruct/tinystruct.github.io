@@ -512,7 +512,7 @@ public class HelloMCPServer extends MCPServer {
                         <tr>
                             <th data-zh="测试">Test</th>
                             <th class="bench-desc" data-zh="测试内容">What it measures</th>
-                            <th class="num" data-zh="连接数">Connections</th>
+                            <th class="num bench-conns" data-zh="连接数">Connections</th>
                             <th class="num" data-zh="请求/秒">Requests/sec</th>
                             <th class="num" data-zh="平均延迟">Avg latency</th>
                             <th class="num">p99</th>
@@ -522,62 +522,62 @@ public class HelloMCPServer extends MCPServer {
                         <tr>
                             <td>Baseline</td>
                             <td class="bench-desc" data-zh="长连接 GET，每个连接一次一个请求">Keep-alive GET, one request at a time per connection</td>
-                            <td class="num">4,096</td><td class="num">2,359,710</td><td class="num">1.74 ms</td><td class="num">4.67 ms</td>
+                            <td class="num bench-conns">4,096</td><td class="num">2,359,710</td><td class="num">1.74 ms</td><td class="num">4.67 ms</td>
                         </tr>
                         <tr>
                             <td>Short-lived</td>
                             <td class="bench-desc" data-zh="同 Baseline，但每个连接 10 个请求后关闭">Baseline with each connection closed after 10 requests</td>
-                            <td class="num">4,096</td><td class="num">1,823,437</td><td class="num">2.22 ms</td><td class="num">38.30 ms</td>
+                            <td class="num bench-conns">4,096</td><td class="num">1,823,437</td><td class="num">2.22 ms</td><td class="num">38.30 ms</td>
                         </tr>
                         <tr>
                             <td>Async Delay</td>
                             <td class="bench-desc" data-zh="每个请求等待路径中指定的定时器">Requests each waiting on a timer named in the path</td>
-                            <td class="num">32,000</td><td class="num">2,286,388</td><td class="num">14.00 ms</td><td class="num">21.20 ms</td>
+                            <td class="num bench-conns">32,000</td><td class="num">2,286,388</td><td class="num">14.00 ms</td><td class="num">21.20 ms</td>
                         </tr>
                         <tr>
                             <td>CON-1M</td>
                             <td class="bench-desc" data-zh="保持一百万个长连接，每个连接每 4 秒一个请求">One million held keep-alive connections, one request each every 4 s</td>
-                            <td class="num">1,000,000</td><td class="num">249,961</td><td class="num">0.058 ms</td><td class="num">0.096 ms</td>
+                            <td class="num bench-conns">1,000,000</td><td class="num">249,961</td><td class="num">0.058 ms</td><td class="num">0.096 ms</td>
                         </tr>
                         <tr>
                             <td>Latency-1M</td>
                             <td class="bench-desc" data-zh="固定负载每秒 1,000,000 次请求">Offered load fixed at 1,000,000 requests/sec</td>
-                            <td class="num">1,024</td><td class="num">997,749</td><td class="num">0.119 ms</td><td class="num">0.209 ms</td>
+                            <td class="num bench-conns">1,024</td><td class="num">997,749</td><td class="num">0.119 ms</td><td class="num">0.209 ms</td>
                         </tr>
                         <tr>
                             <td>JSON TLS</td>
                             <td class="bench-desc" data-zh="通过 HTTP/1.1 + TLS 进行 JSON 序列化">JSON serialization over HTTP/1.1 with TLS</td>
-                            <td class="num">4,096</td><td class="num">746,393</td><td class="num">5.53 ms</td><td class="num">13.35 ms</td>
+                            <td class="num bench-conns">4,096</td><td class="num">746,393</td><td class="num">5.53 ms</td><td class="num">13.35 ms</td>
                         </tr>
                         <tr>
                             <td>JSON Comp</td>
                             <td class="bench-desc" data-zh="JSON 序列化并使用 gzip 或 Brotli 压缩">JSON serialization with gzip or Brotli</td>
-                            <td class="num">4,096</td><td class="num">342,521</td><td class="num">10.17 ms</td><td class="num">67.40 ms</td>
+                            <td class="num bench-conns">4,096</td><td class="num">342,521</td><td class="num">10.17 ms</td><td class="num">67.40 ms</td>
                         </tr>
                         <tr>
                             <td>JSON</td>
                             <td class="bench-desc" data-zh="解析 2–24 KiB 的 JSON 请求体，重排其中的数组并写回">Parse a 2–24 KiB JSON body, reorder its arrays, write it back</td>
-                            <td class="num">4,096</td><td class="num">26,916</td><td class="num">129.6 ms</td><td class="num">2,940 ms</td>
+                            <td class="num bench-conns">4,096</td><td class="num">26,916</td><td class="num">129.6 ms</td><td class="num">2,940 ms</td>
                         </tr>
                         <tr>
                             <td>Static TLS</td>
                             <td class="bench-desc" data-zh="通过 TLS 提供二十个不同类型和大小的静态文件">Twenty static files of mixed type and size over TLS</td>
-                            <td class="num">1,024</td><td class="num">376,706</td><td class="num">2.73 ms</td><td class="num">6.53 ms</td>
+                            <td class="num bench-conns">1,024</td><td class="num">376,706</td><td class="num">2.73 ms</td><td class="num">6.53 ms</td>
                         </tr>
                         <tr>
                             <td>HTTP/2 Baseline</td>
                             <td class="bench-desc" data-zh="通过 HTTP/2 + TLS 运行 Baseline">Baseline over HTTP/2 with TLS</td>
-                            <td class="num">256</td><td class="num">2,962,922</td><td class="num">8.44 ms</td><td class="num">17.61 ms</td>
+                            <td class="num bench-conns">256</td><td class="num">2,962,922</td><td class="num">8.44 ms</td><td class="num">17.61 ms</td>
                         </tr>
                         <tr>
                             <td>HTTP/2 Baseline (h2c)</td>
                             <td class="bench-desc" data-zh="通过明文 HTTP/2 运行 Baseline">Baseline over cleartext HTTP/2</td>
-                            <td class="num">1,024</td><td class="num">3,045,697</td><td class="num">32.43 ms</td><td class="num">89.25 ms</td>
+                            <td class="num bench-conns">1,024</td><td class="num">3,045,697</td><td class="num">32.43 ms</td><td class="num">89.25 ms</td>
                         </tr>
                         <tr>
                             <td>HTTP/2 JSON (h2c)</td>
                             <td class="bench-desc" data-zh="通过明文 HTTP/2 进行 JSON 序列化">JSON serialization over cleartext HTTP/2</td>
-                            <td class="num">1,024</td><td class="num">891,073</td><td class="num">35.78 ms</td><td class="num">72.90 ms</td>
+                            <td class="num bench-conns">1,024</td><td class="num">891,073</td><td class="num">35.78 ms</td><td class="num">72.90 ms</td>
                         </tr>
                     </tbody>
                 </table>
