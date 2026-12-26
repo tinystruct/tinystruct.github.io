@@ -9,7 +9,7 @@
     <meta name="keywords" content="java, framework, lightweight, command-line, web, applications, tinystruct">
     <meta name="author" content="James ZHOU">
     <meta property="og:title" content="tinystruct - a lightweight Java framework">
-    <meta property="og:description" content="One codebase, two interfaces: expose the same logic as a CLI and a Web API. Zero boilerplate, 86,000+ req/s.">
+    <meta property="og:description" content="One codebase, two interfaces: expose the same logic as a CLI and a Web API. Zero boilerplate, 2.3M+ req/s on HTTP Arena.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tinystruct.org/">
     <meta name="theme-color" content="#4f46e5">
@@ -267,7 +267,7 @@
 
         <!-- Stats strip -->
         <section class="stats-strip" aria-label="Highlights">
-            <div class="stat"><strong>86,000+</strong><span data-zh="请求 / 秒">requests / second</span></div>
+            <div class="stat"><strong>2.3M+</strong><span data-zh="请求 / 秒（HTTP Arena）">requests / second (HTTP Arena)</span></div>
             <div class="stat"><strong>CLI + Web</strong><span data-zh="同一套代码">from one codebase</span></div>
             <div class="stat"><strong>17+</strong><span data-zh="Java 版本">Java version</span></div>
             <div class="stat"><strong>Apache 2.0</strong><span data-zh="开源">open source</span></div>
@@ -281,8 +281,8 @@
                 <div class="card perf-card">
                     <h3>High Performance</h3>
                     <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-                        Engineered for speed with minimal overhead.
-                        Handles high-throughput workloads with ease.
+                        2,359,710 requests per second on the HTTP Arena baseline test over HTTP/1.1,
+                        and 3,045,697 over cleartext HTTP/2, on a 64-core server.
                     </p>
 
                     <div class="perf-chart">
@@ -295,10 +295,14 @@
                         <div class="bar"></div>
 
                         <div class="perf-stat">
-                            <div class="perf-value">86,000+</div>
+                            <div class="perf-value">2.3M+</div>
                             <div class="perf-label">Requests / Second</div>
                         </div>
                     </div>
+
+                    <a href="https://http-arena.com/frameworks/tinystruct/" target="_blank" rel="noopener"
+                       style="display: inline-block; margin-top: 1rem; color: var(--primary-color);"
+                       data-zh="在 HTTP Arena 查看全部结果 →">See all results on HTTP Arena →</a>
                 </div>
 
                 <!-- Code Snippet Card: HelloApp -->
@@ -695,8 +699,8 @@ public class HelloMCPServer extends MCPServer {
             // Update Perf Card
             document.querySelector('.perf-card h3').textContent = currentLang === 'en' ? 'High Performance' : '极致性能';
             document.querySelector('.perf-card p').textContent = currentLang === 'en' ?
-                'Engineered for speed with minimal overhead. Handles high-throughput workloads with ease.' :
-                '专为速度而设计，开销极小。轻松处理高吞吐量工作负载。';
+                '2,359,710 requests per second on the HTTP Arena baseline test over HTTP/1.1, and 3,045,697 over cleartext HTTP/2, on a 64-core server.' :
+                '在 HTTP Arena 的 HTTP/1.1 基准测试中达到每秒 2,359,710 次请求，明文 HTTP/2 达到每秒 3,045,697 次（64 核服务器）。';
             document.querySelector('.perf-label').textContent = currentLang === 'en' ? 'Requests / Second' : '请求 / 秒';
 
             // Update Code Cards

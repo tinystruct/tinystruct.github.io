@@ -263,14 +263,31 @@ public class Example extends AbstractApplication {
 
 ### Performance Benchmarks
 
-```
-Running 30s test @ http://127.0.0.1:8080/?q=say/Praise the Lord!
-12 threads and 400 connections
+tinystruct is listed on [HTTP Arena](https://http-arena.com/frameworks/tinystruct/), an open benchmark that runs every framework on the same machine: an AMD Ryzen Threadripper PRO 3995WX (64 cores, 128 threads) with 251 GiB of RAM on Ubuntu 24.04. The entry runs tinystruct 1.8.3 on `tinystruct-netty-http-server` 1.1.20 (Netty 4.2.22, Temurin 27 JRE), and its source is in the [HttpArena repository](https://github.com/http-arena/HttpArena/tree/main/frameworks/tinystruct).
 
-Requests/sec:  86753.98
-Transfer/sec:  17.46MB
-Latency:       17.44ms (avg)
-```
+Rankings in the results of 2026-12-18:
+
+- **HTTP/1.1 composite**: 11th of 93 frameworks, and 3rd of 9 Java entries (bronze)
+- **HTTP/2 composite**: 15th of 35 frameworks, and 2nd of 7 Java entries (silver)
+
+| Profile | What it measures | Connections | Requests/sec | Avg latency | p99 latency |
+|---------|------------------|------------:|-------------:|------------:|------------:|
+| Baseline | Keep-alive GET, one request at a time per connection | 4,096 | 2,359,710 | 1.74 ms | 4.67 ms |
+| Short-lived | Baseline with each connection closed after 10 requests | 4,096 | 1,823,437 | 2.22 ms | 38.30 ms |
+| Async Delay | Requests each waiting on a timer named in the path | 32,000 | 2,286,388 | 14.00 ms | 21.20 ms |
+| CON-1M | One million held keep-alive connections, one request each every 4 s | 1,000,000 | 249,961 | 0.058 ms | 0.096 ms |
+| Latency-1M | Offered load fixed at 1,000,000 requests/sec | 1,024 | 997,749 | 0.119 ms | 0.209 ms |
+| JSON TLS | JSON serialization over HTTP/1.1 with TLS | 4,096 | 746,393 | 5.53 ms | 13.35 ms |
+| JSON Comp | JSON serialization with gzip or Brotli | 4,096 | 342,521 | 10.17 ms | 67.40 ms |
+| JSON | Parse a 2–24 KiB JSON body, reorder its arrays, write it back | 4,096 | 26,916 | 129.6 ms | 2,940 ms |
+| Static TLS | Twenty static files of mixed type and size over TLS | 1,024 | 376,706 | 2.73 ms | 6.53 ms |
+| HTTP/2 Baseline | Baseline over HTTP/2 with TLS | 256 | 2,962,922 | 8.44 ms | 17.61 ms |
+| HTTP/2 Baseline (h2c) | Baseline over cleartext HTTP/2 | 1,024 | 3,045,697 | 32.43 ms | 89.25 ms |
+| HTTP/2 JSON (h2c) | JSON serialization over cleartext HTTP/2 | 1,024 | 891,073 | 35.78 ms | 72.90 ms |
+
+Requests/sec is the best of three runs, and the latency figures come from that run. See the [tinystruct page on HTTP Arena](https://http-arena.com/frameworks/tinystruct/) for every profile, with CPU and memory use, and for comparisons with other frameworks.
+
+The JSON profile is the only one that parses a JSON request body (the other JSON profiles serialize a dataset loaded at startup), and these results predate the parser changes since 1.8.3. In 1.8.4, nested JSON is parsed in one pass instead of re-scanning each level, and in 1.8.5 parsing is about five times faster again ([What's New in 1.8.5](en/whats-new-1.8.5.md)). A run on tinystruct 1.8.5 is pending in [HttpArena PR #2149](https://github.com/http-arena/HttpArena/pull/2149).
 
 ## Architecture
 

@@ -14,7 +14,7 @@ tinystruct is a simple yet powerful framework for Java development. It embraces 
 - **Built-in Servers**: Native support for Netty, Tomcat, and Undertow
 - **AI-Ready**: Designed for AI integration and Model Context Protocol (MCP)
 - **SSE Support**: Native Server-Sent Events for real-time applications
-- **High Performance**: Optimized to handle 86,000+ requests per second
+- **High Performance**: 2,359,710 requests per second on the [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) HTTP/1.1 baseline test, and 3,045,697 over cleartext HTTP/2
 - **Minimal Configuration**: Zero-boilerplate philosophy
 - **Annotation-Based Routing**: Clean and intuitive routing with `@Action`
 
