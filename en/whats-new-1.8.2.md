@@ -1,6 +1,8 @@
 # What's New in tinystruct 1.8.2
 
-This document highlights the changes introduced in tinystruct version 1.8.2, focusing on faster request dispatch, opt-in shared application instances for stateless APIs, strict RFC 8259 JSON parsing (`parseStrict`), and core runtime improvements.
+This document highlights the changes introduced in tinystruct version 1.8.2, focusing on faster request dispatch, opt-in shared application instances for stateless APIs, and core runtime improvements.
+
+Strict RFC 8259 JSON parsing (`parseStrict`) is not part of 1.8.2. It shipped in 1.8.3; see [What's New in 1.8.3](whats-new-1.8.3.md).
 
 For earlier changes, see [What's New in 1.8.1](whats-new-1.8.1.md) and [What's New in 1.8.0](whats-new-1.8.0.md).
 
@@ -36,21 +38,7 @@ public class ApiApp extends AbstractApplication {
 }
 ```
 
-### 3. Strict RFC 8259 JSON Parsing (`parseStrict`)
-
-- **Opt-in strict mode on `Builder` and `Builders`**: Added `parseStrict(String)` and `parseStrict(String, int maxDepth)` to validate untrusted JSON against the RFC 8259 grammar in a single iterative pass (`StrictStruct`) before building the parsed structure.
-- **Safe failure semantics**: Invalid inputs—such as trailing commas (`{"a":1,}`), missing array elements (`[1,,2]`), malformed literals (`[tru]`), trailing content after the root value, or nesting deeper than `maxDepth` (default `1000`, valid range `1`–`1000`)—throw `ApplicationException` with the offending character index and leave the target unchanged.
-- **Backwards-compatible**: Valid JSON parses identically to `parse(String)`, and both `parse(String)` and the `Struct` interface remain unchanged. Covers all `JSONTestSuite` `n_` rejection cases. Note that `parseStrict` checks text (`String`), not raw bytes—decode request bodies as UTF-8 yourself if invalid byte sequences must also be rejected.
-
-```java
-Builder body = new Builder();
-body.parseStrict(request.body());          // root must be an object; default limit 1000 levels
-
-Builders items = new Builders();
-items.parseStrict(jsonArrayString, 32);    // root must be an array; at most 32 levels deep (1 to 1000)
-```
-
-### 4. JSON Serialization & Core Runtime Improvements
+### 3. JSON Serialization & Core Runtime Improvements
 
 - **Valid JSON for `Character` & nested arrays**: `Builder` now serializes `Character` elements and nested arrays as valid JSON.
 - **Lazy `ApplicationContext` IDs**: Added `ApplicationContext.setIdSupplier(Supplier<String>)` to defer context ID generation until first access, while keeping the ID consistent across all `Map` views (`get`, `containsKey`, `keySet`, `values`, `entrySet`, `size`, etc.).

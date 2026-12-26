@@ -1,6 +1,6 @@
 # What's New in tinystruct 1.8.3
 
-This document highlights the changes introduced in tinystruct version 1.8.3, focusing on `ByteBuffer` response writes for zero-copy HTTP output, faster JSON serialization in `Builder` and `Builders`, and fast-path JSON string escaping in `StringUtilities`.
+This document highlights the changes introduced in tinystruct version 1.8.3, focusing on `ByteBuffer` response writes for zero-copy HTTP output, faster JSON serialization in `Builder` and `Builders`, fast-path JSON string escaping in `StringUtilities`, and opt-in strict RFC 8259 JSON parsing (`parseStrict`).
 
 For earlier changes, see [What's New in 1.8.2](whats-new-1.8.2.md) and [What's New in 1.8.1](whats-new-1.8.1.md).
 
@@ -32,6 +32,21 @@ public ByteBuffer binary() {
 
 - **Zero-allocation pass-through**: `org.tinystruct.system.util.StringUtilities.escape(String)` now scans for the first character requiring escaping (`c < 0x20`, `"`, or `\`) and returns the input `String` unchanged when none is found—eliminating allocations for ordinary JSON keys and string values.
 - **Efficient prefix copy**: When escaping is required, the clean prefix is copied in one call (`buffer.append(raw, 0, first)`) into a right-sized `StringBuilder(len + 16)`.
+
+### 4. Strict RFC 8259 JSON Parsing (`parseStrict`)
+
+- **Opt-in strict mode on `Builder` and `Builders`**: Added `parseStrict(String)` and `parseStrict(String, int maxDepth)` to validate untrusted JSON against the RFC 8259 grammar in a single iterative pass (`StrictStruct`) before building the parsed structure.
+- **Safe failure semantics**: Invalid inputs—such as trailing commas (`{"a":1,}`), missing array elements (`[1,,2]`), malformed literals (`[tru]`), trailing content after the root value, or nesting deeper than `maxDepth` (default `1000`, valid range `1`–`1000`)—throw `ApplicationException` with the offending character index and leave the target unchanged.
+- **Backwards-compatible**: Valid JSON parses identically to `parse(String)`, and both `parse(String)` and the `Struct` interface remain unchanged. Covers all `JSONTestSuite` `n_` rejection cases. Note that `parseStrict` checks text (`String`), not raw bytes—decode request bodies as UTF-8 yourself if invalid byte sequences must also be rejected.
+- **Later change**: since [1.8.5](whats-new-1.8.5.md), `parseStrict` checks and builds the document in one pass, about five times faster, with the same results.
+
+```java
+Builder body = new Builder();
+body.parseStrict(request.body());          // root must be an object; default limit 1000 levels
+
+Builders items = new Builders();
+items.parseStrict(jsonArrayString, 32);    // root must be an array; at most 32 levels deep (1 to 1000)
+```
 
 ---
 

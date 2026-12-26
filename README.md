@@ -27,13 +27,13 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - **`ByteBuffer` Response Writes**: Added `Response.writeAndFlush(ByteBuffer)` default method, zero-copy heap writes and 8 KB chunked direct-buffer writes in `ServerResponse`, and direct `ByteBuffer` return handling in `HttpServer`
 - **Faster JSON Serialization (`Builder` & `Builders`)**: Serialize nested objects, lists, and arrays into a single shared `StringBuilder` while preserving subclass `toString()` overrides, append `Integer`/`Long` directly, and index `Object[]` without reflection
 - **Fast-Path JSON String Escaping**: `StringUtilities.escape(String)` returns the original string with zero allocation when no characters need escaping
+- **Strict RFC 8259 JSON Parsing (`parseStrict`)**: `Builder.parseStrict` and `Builders.parseStrict` validate untrusted JSON in a single iterative pass (`StrictStruct`) with configurable max nesting depth, leaving the target unchanged on error
 - **Detailed Release Notes**: See [What's New in 1.8.3](en/whats-new-1.8.3.md) ([中文版](zh/whats-new-1.8.3.md))
 
 ### Previous: v1.8.2 Highlights
 
 - **Faster Request Dispatch & Routing**: Pre-adapted `MethodHandle.invokeExact` handles and pre-classified parameters in `Action`, static and integer-suffix fast paths in `ActionRegistry`, and a fast path in `Mode.fromName`
 - **Opt-In Shared Application Instance (`setSharedInstance(true)`)**: Stateless API applications can run matching-locale requests directly on a single registered instance instead of cloning per session (off by default), plus a bounded `Locale` cache in `AbstractApplication`
-- **Strict RFC 8259 JSON Parsing (`parseStrict`)**: `Builder.parseStrict` and `Builders.parseStrict` validate untrusted JSON in a single iterative pass (`StrictStruct`) with configurable max nesting depth, leaving the target unchanged on error
 - **JSON & Core Runtime Improvements**: Valid JSON serialization for `Character` elements and nested arrays in `Builder`, lazy context IDs via `ApplicationContext.setIdSupplier(...)`, and `Settings.version()` tracking every in-memory change
 - **Detailed Release Notes**: See [What's New in 1.8.2](en/whats-new-1.8.2.md) ([中文版](zh/whats-new-1.8.2.md))
 
