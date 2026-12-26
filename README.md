@@ -6,7 +6,15 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 
 欢迎查阅 tinystruct 框架文档。本文档为使用和开发 tinystruct 框架提供全面的指导。
 
-## What's New in v1.8.4
+## What's New in v1.8.5
+
+- **Faster JSON Parsing**: `Builder` and `Builders` parse JSON about five times faster (13 KB average body: `parseStrict` 1,150 µs → 210 µs, `parse` 1,035 µs → 214 µs)
+- **Number Parsing Without Exceptions**: one scan tells an integer from a fraction and parses it once, instead of catching a `NumberFormatException` for every `long` and fraction; value types are unchanged
+- **Single-Pass `parseStrict`**: RFC 8259 checking and building happen in one iterative pass, so deep input cannot overflow the stack, and the target changes only when the whole text is accepted
+- **No API or Behavior Changes**: results and error messages match 1.8.4
+- **Detailed Release Notes**: See [What's New in 1.8.5](en/whats-new-1.8.5.md) ([中文版](zh/whats-new-1.8.5.md))
+
+### Previous: v1.8.4 Highlights
 
 - **Behavior Changes**: `Builder` and `Builders` are `final`; CORS sends `*` instead of echoing the `Origin` and requires an explicit origin list with credentials; MCP SSE connections need the `mcp.auth.token`; `URLHandlerFactory` allows only `http`/`https` by default; `Attachment.getFile()` writes to a temp file; remote dispatcher access requires a token. Read the release notes before upgrading
 - **Direct UTF-8 JSON Output**: `Struct.toByteBuffer()` encodes `Builder`/`Builders` straight to UTF-8 bytes, `HttpServer` writes JSON results with it, and nested JSON is parsed in a single pass
@@ -124,6 +132,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [Database Integration](en/database.md)
 - [Advanced Features](en/advanced-features.md)
 - [Best Practices](en/best-practices.md)
+- [What's New in 1.8.5](en/whats-new-1.8.5.md)
 - [What's New in 1.8.4](en/whats-new-1.8.4.md)
 - [What's New in 1.8.3](en/whats-new-1.8.3.md)
 - [What's New in 1.8.2](en/whats-new-1.8.2.md)
@@ -152,6 +161,7 @@ Welcome to the tinystruct framework documentation. This documentation provides c
 - [数据库集成](zh/database.md)
 - [高级特性](zh/advanced-features.md)
 - [最佳实践](zh/best-practices.md)
+- [1.8.5 新特性](zh/whats-new-1.8.5.md)
 - [1.8.4 新特性](zh/whats-new-1.8.4.md)
 - [1.8.3 新特性](zh/whats-new-1.8.3.md)
 - [1.8.2 新特性](zh/whats-new-1.8.2.md)
@@ -190,7 +200,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
     <groupId>org.tinystruct</groupId>
     <artifactId>tinystruct</artifactId>
-    <version>1.8.4</version>
+    <version>1.8.5</version>
     <classifier>jar-with-dependencies</classifier>
 </dependency>
 ```

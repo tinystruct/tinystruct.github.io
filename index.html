@@ -14,7 +14,7 @@
     <meta property="og:url" content="https://tinystruct.org/">
     <meta name="theme-color" content="#4f46e5">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <title>tinystruct framework - v1.8.4</title>
+    <title>tinystruct framework - v1.8.5</title>
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -71,9 +71,15 @@
                 </button>
                 <ul class="nav-submenu" id="release-notes-submenu">
                     <li>
-                        <a href="en/whats-new-1.8.4.html" class="nav-sublink">
-                            <span class="version-tag latest">v1.8.4</span>
+                        <a href="en/whats-new-1.8.5.html" class="nav-sublink">
+                            <span class="version-tag latest">v1.8.5</span>
                             <span>Latest</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="en/whats-new-1.8.4.html" class="nav-sublink">
+                            <span class="version-tag">v1.8.4</span>
+                            <span>Security &amp; UTF-8 JSON</span>
                         </a>
                     </li>
                     <li>
@@ -207,7 +213,7 @@
                     <button class="menu-toggle" onclick="toggleSidebar()">
                         <ion-icon name="menu-outline"></ion-icon>
                     </button>
-                    <div class="version-badge">v1.8.4</div>
+                    <div class="version-badge">v1.8.5</div>
                 </div>
                 <div class="header-actions">
                     <button class="lang-switch" title="Switch Language" onclick="toggleLanguage()">
@@ -502,9 +508,9 @@ public class HelloMCPServer extends MCPServer {
                     <h4 data-zh="MCP 集成">MCP Integration</h4>
                     <p data-zh="通过模型上下文协议 (MCP) 向 AI 模型暴露你的工具。">Expose your tools to AI models over the Model Context Protocol.</p>
                 </a>
-                <a class="doc-card" href="en/whats-new-1.8.4.html">
+                <a class="doc-card" href="en/whats-new-1.8.5.html">
                     <ion-icon name="newspaper-outline"></ion-icon>
-                    <h4 data-zh="1.8.4 新特性">What's New in 1.8.4</h4>
+                    <h4 data-zh="1.8.5 新特性">What's New in 1.8.5</h4>
                     <p data-zh="最新发行说明与升级指引。">Latest release notes and upgrade guidance.</p>
                 </a>
             </div>
@@ -593,6 +599,7 @@ public class HelloMCPServer extends MCPServer {
                     'API Reference': 'API 参考',
                     'Release Notes': '发行说明',
                     'Latest': '最新版本',
+                    'Security & UTF-8 JSON': '安全加固与 UTF-8 JSON',
                     'ByteBuffer & Fast JSON': 'ByteBuffer 与快速 JSON',
                     'Fast Dispatch & Strict JSON': '快速分发与严格 JSON',
                     'Async & Virtual Threads': '异步与虚拟线程',
@@ -639,6 +646,7 @@ public class HelloMCPServer extends MCPServer {
                     'API Reference': 'API Reference',
                     'Release Notes': 'Release Notes',
                     'Latest': 'Latest',
+                    'Security & UTF-8 JSON': 'Security & UTF-8 JSON',
                     'ByteBuffer & Fast JSON': 'ByteBuffer & Fast JSON',
                     'Fast Dispatch & Strict JSON': 'Fast Dispatch & Strict JSON',
                     'Async & Virtual Threads': 'Async & Virtual Threads',
@@ -734,7 +742,7 @@ public class HelloMCPServer extends MCPServer {
 
             // Update Sublinks
             const subLinks = document.querySelectorAll('.nav-sublink');
-            const subKeys = ['Latest', 'ByteBuffer & Fast JSON', 'Fast Dispatch & Strict JSON', 'Async & Virtual Threads', 'Security & SQL Hardening', 'AI Agents & Versioning', 'TokenGuard & Portability', 'Reliability & Performance', 'Static File Security', 'MCP & Logging Hardening', 'Security & Dependencies', 'Annotation ORM', 'Annotations & Enums', 'Performance & SSL', 'PostgreSQL', 'Security & AI', 'POJO Generator'];
+            const subKeys = ['Latest', 'Security & UTF-8 JSON', 'ByteBuffer & Fast JSON', 'Fast Dispatch & Strict JSON', 'Async & Virtual Threads', 'Security & SQL Hardening', 'AI Agents & Versioning', 'TokenGuard & Portability', 'Reliability & Performance', 'Static File Security', 'MCP & Logging Hardening', 'Security & Dependencies', 'Annotation ORM', 'Annotations & Enums', 'Performance & SSL', 'PostgreSQL', 'Security & AI', 'POJO Generator'];
             
             subLinks.forEach((link, index) => {
                 const key = subKeys[index];
@@ -783,7 +791,7 @@ public class HelloMCPServer extends MCPServer {
         const commands = [
             "$ bin/dispatcher --version",
             "  _/  '         _ _/  _     _ _/",
-            "  /  /  /) (/ _)  /  /  (/ (  /  1.8.4",
+            "  /  /  /) (/ _)  /  /  (/ (  /  1.8.5",
             "           /",
             " ",
             "$ bin/dispatcher --help",
@@ -817,7 +825,7 @@ public class HelloMCPServer extends MCPServer {
             "# bin/dispatcher start --import org.tinystruct.system.HttpServer --server-port 777",
             " ",
             "  _/  '         _ _/  _     _ _/",
-            "  /  /  /) (/ _)  /  /  (/ (  /  1.8.4",
+            "  /  /  /) (/ _)  /  /  (/ (  /  1.8.5",
             "           /",
             " ",
             `${new Date().toLocaleString()} org.tinystruct.system.HttpServer start`,

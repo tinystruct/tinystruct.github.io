@@ -1,6 +1,6 @@
 # tinystruct
 
-> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.8.4.
+> tinystruct is a lightweight Java 17+ framework in which CLI and HTTP are equal citizens: a public method annotated with `@Action` runs both from the terminal (`bin/dispatcher <action>`) and over HTTP, with no `main()` method and minimal configuration. It ships its own HTTP server, JSON (`Builder`/`Builders`), database persistence (`AbstractData`), SSE, events and MCP server support. Maven coordinates: `org.tinystruct:tinystruct`, latest documented release 1.8.5.
 
 Rules for generating tinystruct code:
 
@@ -41,6 +41,7 @@ Rules for generating tinystruct code:
 
 ## Optional
 
+- [What's new in 1.8.5](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.5.md): about 5x faster JSON parsing in `Builder`/`Builders` (exception-free number parsing, single-pass iterative `parseStrict`), no API or behavior changes
 - [What's new in 1.8.4](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.4.md): security release with behavior changes (`final` `Builder`/`Builders`, CORS `*` default and explicit origins for credentials, MCP SSE token required, `http`/`https`-only `URLHandlerFactory`, temp-file `Attachment.getFile()` plus `saveTo(Path)`, token-guarded remote dispatcher, PEM `generateKeyPair`), `Struct.toByteBuffer()` direct UTF-8 JSON, single-pass JSON parsing, session/SSE caps, opt-in SSRF protection (`http.ssrf.protection`)
 - [What's new in 1.8.3](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.3.md): `ByteBuffer` response writes (`Response.writeAndFlush(ByteBuffer)`, zero-copy heap & chunked direct writes in `ServerResponse`, direct `ByteBuffer` returns in `HttpServer`), faster single-buffer JSON serialization in `Builder`/`Builders`, and zero-allocation fast-path JSON escaping in `StringUtilities.escape`
 - [What's new in 1.8.2](https://raw.githubusercontent.com/tinystruct/tinystruct.github.io/main/en/whats-new-1.8.2.md): faster request dispatch (`Action` invokeExact, `ActionRegistry` fast paths), opt-in `AbstractApplication.setSharedInstance(true)`, strict RFC 8259 JSON parsing (`Builder`/`Builders.parseStrict`), lazy `ApplicationContext` IDs & `Settings.version()`
