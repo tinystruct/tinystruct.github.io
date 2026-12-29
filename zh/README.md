@@ -14,7 +14,7 @@ tinystruct 是一个简单而强大的 Java 开发框架。它秉承简单思维
 - **内置服务器**：原生支持 Netty, Tomcat 和 Undertow
 - **AI 就绪**：专为 AI 集成和 Model Context Protocol (MCP) 设计
 - **SSE 支持**：原生 Server-Sent Events 支持，用于实时应用
-- **高性能**：在 [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) 的 HTTP/1.1 基准测试中达到每秒 2,359,710 次请求，明文 HTTP/2 达到每秒 3,045,697 次
+- **高性能**：在 [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) 的 HTTP/1.1 基准测试中达到每秒 2,377,437 次请求，明文 HTTP/2 达到每秒 3,104,323 次
 - **极简配置**：零样板代码哲学
 - **注解路由**：使用 `@Action` 进行简洁直观的路由
 

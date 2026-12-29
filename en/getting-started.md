@@ -248,8 +248,8 @@ my-app/
 
 tinystruct is designed for high performance:
 
-- **2,359,710 requests/second** on the [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) HTTP/1.1 baseline test, and 3,045,697 over cleartext HTTP/2
-- **1.74 ms average latency** (4.67 ms p99) at 4,096 connections in that test
+- **2,377,437 requests/second** on the [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) HTTP/1.1 baseline test, and 3,104,323 over cleartext HTTP/2
+- **1.72 ms average latency** (3.36 ms p99) at 4,096 connections in that test
 - **Zero overhead** - no reflection-based scanning
 - **Direct method invocation** - no proxy layers
 - **Minimal memory footprint**

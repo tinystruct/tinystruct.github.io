@@ -342,8 +342,8 @@ try {
 
 ## Performance Characteristics
 
-- **Throughput**: 2,359,710 requests/second on the [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) HTTP/1.1 baseline test (4,096 connections, 64-core server), and 3,045,697 over cleartext HTTP/2
-- **Latency**: 1.74 ms average and 4.67 ms p99 in that baseline test; 0.119 ms average at a fixed 1,000,000 requests/second
+- **Throughput**: 2,377,437 requests/second on the [HTTP Arena](https://http-arena.com/frameworks/tinystruct/) HTTP/1.1 baseline test (4,096 connections, 64-core server), and 3,104,323 over cleartext HTTP/2
+- **Latency**: 1.72 ms average and 3.36 ms p99 in that baseline test; 0.119 ms average at a fixed 1,000,000 requests/second
 - **Memory**: Minimal footprint
 - **Overhead**: Zero reflection-based scanning
 - **Method Invocation**: Direct (no proxies)
